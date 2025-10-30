@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">  
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text&display=swap" rel="stylesheet">
+   <title>ElectroMart</title>
+  <style>
+    /* Base styles */
+body {
+  margin: 0;
+  font-family: 'Crimson Text', sans-serif;
+  background: #f5f5f5;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px;
+  background: #40d4e8;
+  height: 90px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #0078d7;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 20px;
+  padding: 5px 10px;
+  width: 300px;
+  border: 2px solid black;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 5px;
+  width: 100%;
+  font-size: 0.9em;
+}
+
+.search-icon {
+  margin-left: 5px;
+  color: #e1dae6;
+}
+
+.nav-links{
+   position: absolute;
+      top: 110px;
+      left: 500px;
+      width: 400px;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(247, 244, 244); /* semi-transparent over hero */
+      color: rgb(19, 18, 18);
+      z-index: 10;
+
+}
+.nav-links a {
+  margin: 0 0.5rem;
+  text-decoration: none;
+  color: #080808;
+}
+.nav-links a:hover{
+    color: #0078d7;
+}
+.profile {
+  display: flex;
+  align-items: center;
+}
+.profile i{
+    font-size: 30px;
+}
+.profile img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+
+.support-label {
+  color: black;
+    font-size: 20px;
+    font-weight: bold;
+}
+.auth-buttons {
+  display: flex;
+  justify-content: space-between; /* Left and right alignment */
+  align-items: center;
+  gap:10px;
+ /* Bright blue background */
+  padding: 1rem 2rem;
+}
+
+.login-btn,
+.signup-btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-btn:hover,
+.signup-btn:hover {
+  background: #333;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 5rem;
+
+  background: #4b596c;
+  color: white;
+}
+
+.hero-text {
+  max-width: 50%;
+}
+
+.hero-text h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtext {
+  margin: 1rem 0;
+  color:white;
+}
+
+.cta-buttons .btn {
+  padding: 0.7rem 1.2rem;
+  margin-right: 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn.blue {
+  background: #1ae4d3;
+  color: #fff;
+  border-radius: 15px;
+  border: 1px solid white;
+  margin-bottom: 20px;
+}
+
+.btn.black {
+  background: #333;
+  color: #fff;
+  border-radius: 15px;
+  border: 1px solid white;
+}
+
+.hero-images img {
+  width: 500px;
+  margin-left: 1rem;
+}
+
+
+.head1{
+    font-size: 30px;
+    text-align: center;
+    margin: 40px;
+}
+ .scroll-section {
+  display: flex;
+  position: relative;
+  top:0;
+  justify-content: space-between;
+  overflow: hidden;
+  background: white;
+  width: 100%;
+  height: 500px;
+  gap: 700px;
+}
+.fixed-image{
+  width: 500px;
+  height: 500px;
+}
+.fixed-image img {
+  width: 500px;
+  height: 500px;
+}
+
+.background-scroll {
+  position: absolute;
+  top: 0;
+  left: 0;
+   gap: 10px;
+   opacity: 0.5; /* 👈 Transparency */
+  animation: scrollBG 12s linear infinite alternate;
+  z-index: 1;
+}
+
+.background-scroll img {
+   width: 500px;
+  height: 650px;
+
+}
+
+@keyframes scrollBG {
+
+    0% { left: 100%; }
+  100% { left: -100%; }
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+  .image-scroll-container {
+  width: 1000px;
+  height: 600px; /* Adjust as needed */
+}
+
+.scrolling-image {
+  position: absolute;
+  top:0;
+   width: 500px;
+  height: 500px;
+   animation: scrollCycle 20s ease-in-out infinite;
+  transform:translateX(-50%);
+}
+
+@keyframes scrollCycle {
+  0%   { left: 0px; }                          /* Start off-screen left */
+  20%  { left: 50%; transform: translateX(-50%); }/* Arrive at center */
+  30%  { left: 50%; transform: translateX(-50%); }/* Pause at center */
+  50%  { left: 100%; transform: translateX(-100%); }/* Move to right */
+  60%  { left: 50%; transform: translateX(-50%); }/* Return to center */
+  70%  { left: 50%; transform: translateX(-50%); }/* Pause again */
+  100% { left: 0px; }       
+  
+}
+
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: #d6e6ff;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      height: 270px;
+      margin-bottom: 20px;
+    }
+
+ 
+    .product-card img {
+      width: 100px;
+      height: 150px;
+      margin-bottom: 15px;
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #222;
+    }
+
+    .stars {
+      color: black;
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 1rem;
+      color: #444;
+      margin-bottom: 12px;
+    }
+
+    .add-btn {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .add-btn:hover {
+      background: #0056b3;
+    }
+       .features-section {
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      background-color: #CAF5FD;
+    }
+
+    .features-section h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: #d6e6ff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      color: #007bff;
+      margin-bottom: 15px;
+    }
+
+    .feature-label {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #222;
+    }
+    
+    .reviews-section {
+      width: 100%;
+      height: 300px;
+      margin: 0 auto;
+      text-align: center;
+      background-color: #CAF5FD;
+      margin-bottom: 30px;
+    }
+
+    .reviews-section h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: black;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: #89b3f3;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #ccc;
+      margin: 0 auto 10px;
+    }
+    .avatar img{
+        width: 60px;
+      height: 60px;
+    }
+    .review-name {
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #222;
+    }
+
+    .stars {
+      color: gold;
+      margin-bottom: 10px;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      color: #444;
+    }
+    
+    .subscribe-section {
+      width: 80%;
+      margin: 0 auto;
+      background-color: #CAF5FD;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .subscribe-section h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .subscribe-section p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .subscribe-form {     
+      gap: 12px;
+      align-items: center;
+    }
+
+    .subscribe-form input[type="email"] {
+    
+      width: 200px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 16px;
+      font-size: 1rem;
+    }
+
+    .subscribe-form button {
+      background: #8eb9e7;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .subscribe-form button:hover {
+      background: #0056b3;
+    }
+        footer {
+            margin-top: 20px;
+    background-color: #CAF5FD;
+      color:black;
+      padding: 40px 20px;
+    }
+
+    .footer-container {
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .footer-brand h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand p {
+      font-size: 1.2rem;
+      color:black;
+    }
+
+    .footer-links h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: black;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-contact p {
+      margin: 8px 0;
+      font-size: 1.2rem;
+      color:black;
+    }
+
+    .footer-social {
+      text-align: center;
+      margin-top: 30px;
+      width: 200px;
+     margin-left:700px ;
+      background:linear-gradient(rgb(107, 225, 245),white);
+    }
+
+    .footer-social a {
+      margin: 0 10px;
+      color: black;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+  
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color:black;
+    }
+    @media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-links h3,
+  .footer-contact h3 {
+    margin-top: 20px;
+  }
+
+  .footer-social {
+    margin-top: 20px;
+    margin-left:220px
+  }
+
+  .footer-social a {
+    font-size: 1.8rem;
+    margin: 0 8px;
+  }
+
+  .footer-bottom {
+    margin-top: 20px;
+    font-size: 0.9rem;
+  }
+}
+@media (min-width: 768px)and (max-width:1280px){
+      .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-links h3,
+  .footer-contact h3 {
+    margin-top: 20px;
+  }
+
+  .footer-social {
+    margin-top: 20px;
+    margin-left:220px
+  }
+
+  .footer-social a {
+    font-size: 1.8rem;
+    margin: 0 8px;
+  }
+
+  .footer-bottom {
+    margin-top: 20px;
+    font-size: 0.9rem;
+  }
+}
+  </style>
+  
+</head>
+<body>
+  <header class="header"> 
+    <div class="logo"><span style="color: white;">Electro</span><span style="color: black;">Mart</span><i class="bi bi-plug-fill"></i></div>
+    <div class="search-box">
+        <input type="text" placeholder="Search" />
+        <span class="search-icon">🔍</span>
+      </div>
+      <section class="auth-buttons">
+  <button class="login-btn">Login</button>
+  <button class="signup-btn">Sign up</button>
+</section>
+    <div class="profile">
+        <a href="cart.html"><i class="bi bi-cart3"></i></a>
+        <i class="bi bi-bell-fill"></i>
+      <img src="images/image user profile 1.png" alt="Profile" />
+    </div>
+    <div class="support-label">
+        <a href="customersupport.html"><img src="images/Screenshot 2025-10-27 154142.png"></a>
+    </div>
+  </header>
+   <nav class="nav-links">
+      <a href="Home.html">Home</a>
+      <a href="Blogs.html">Blogs</a>
+      <a href="categories.html">Categories</a>
+      <a href="customersupport.html">Support</a>
+    </nav>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Upgrade Your Tech Life</h1>
+      <p style="font-size: 20px;">Top Deals on Smartphones, Laptops, Smartwatches & More</p>
+       <p>Discover the best deals on smartphones, laptops, smartwatches, and accessories — all in one place.Whether you're upgrading your work setup or staying ahead with the latest gadgets,ElectoMart has you covered with unbeatable prices and trusted brands.
+      </p>
+      <div class="cta-buttons">
+        <a href="categories.html"><button class="btn blue">Shop Now</button></a>
+        <a href="categories.html"><button class="btn black">Explore Now</button></a>
+      </div>
+    </div>
+    <div class="hero-images">
+      <img src="images/Mobile combo set.png" alt="Smartphone" />
+    </div>
+  </section>
+  <p class="head1">Electro Mart Upcoming Arrivals</p>
+   <div class="scroll-section">
+  <div class="fixed-image left">
+    <img src="images/Frame 85.png" alt="Left Image">
+  </div>
+
+   <div class="background-scroll">
+    <img src="images/Frame 85.png" alt="Background 1">
+    <img src="images/Frame 88.png" alt="Background 2">
+    <img src="images/Frame 89.png" alt="Background 3">
+    <img src="images/Frame 95.png" alt="Background 4">
+  </div>
+  <div class="fixed-image right" style="background-color: black;">
+    <img src="images/head band.png" alt="Right Image">
+  </div>
+    <div class="image-scroll-container">
+  <img src="images/Frame 95.png" alt="Scrolling Image" class="scrolling-image">
+</div>
+</div>
+  
+  <h2>Featured Products</h2>
+
+  <div class="product-grid">
+    <!-- iPhone cards -->
+    <div class="product-card">
+      <img src="images/Iphone 2.png" alt="iPhone" />
+      <div class="product-name">iPhone</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$899</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+    <div class="product-card">
+      <img src="images/Iphone 2.png" alt="iPhone" />
+      <div class="product-name">iPhone</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$899</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+    <div class="product-card">
+      <img src="images/Iphone 2.png" alt="iPhone" />
+      <div class="product-name">iPhone</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$899</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+
+    <!-- Apple Watch cards -->
+    <div class="product-card">
+      <img src="images/Smart Watch.png" alt="Apple Watch" />
+      <div class="product-name">Apple Watch</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$899</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+    <div class="product-card">
+      <img src="images/Smart Watch.png" alt="Apple Watch" />
+      <div class="product-name">Apple Watch</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$899</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+    <div class="product-card">
+      <img src="images/Smart Watch.png" alt="Apple Watch" />
+      <div class="product-name">Apple Watch</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$899</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+  </div>
+
+  <h2>Product Categories</h2>
+
+  <div class="product-grid">
+    <!-- iPhone cards -->
+    <div class="product-card">
+      <img src="images/Iphone 1.png" alt="iPhone" />
+      <div class="product-name">Smart phone</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$899</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+    <div class="product-card">
+      <img src="images/Laptob.png" alt="iPhone" />
+      <div class="product-name">Mac book</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$899</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+    <div class="product-card">
+      <img src="images/Accessories.png" alt="iPhone" />
+      <div class="product-name">Accessories</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$899</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+
+    <!-- Apple Watch cards -->
+    <div class="product-card">
+      <img src="images/Smart Watch.png" alt="Apple Watch" />
+      <div class="product-name">Apple Watch</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$899</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+    <div class="product-card">
+      <img src="images/Iphone 2.png" alt="Apple Watch" />
+      <div class="product-name">Iphone</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$899</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+    <div class="product-card">
+      <img src="images/Mobile combo set.png" alt="Apple Watch" />
+      <div class="product-name">Combo sets</div>
+      <div class="stars">★★★★★</div>
+      <div class="price">$1500</div>
+      <button class="add-btn">Add to carts</button>
+    </div>
+  </div>
+  <h2>Why Choose ElectroMart?</h2>
+   <div class="features-section">
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-pc-display-horizontal"></i></div>
+        <div class="feature-label">Latest Tech</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-truck"></i></div>
+        <div class="feature-label">Fast & Free Delivery</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-arrow-repeat"></i></div>
+        <div class="feature-label">Easy Returns</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
+        <div class="feature-label">Secure Checkout</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-section">
+    <h2>Customer Reviews</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="avatar"><img src="images/image user profile 2.png"></div>
+        <div class="review-name">Aman P.</div>
+        <div class="stars">★★★★★</div>
+        <div class="review-text">Fast shipping and excellent.</div>
+      </div>
+      <div class="review-card">
+        <div class="avatar"><img src="images/image user profile 2.png"></div>
+        <div class="review-name">Aman P.</div>
+        <div class="stars">★★★★★</div>
+        <div class="review-text">Fast shipping and excellent.</div>
+      </div>
+      <div class="review-card">
+        <div class="avatar"><img src="images/image user profile 2.png"></div>
+        <div class="review-name">Aman P.</div>
+        <div class="stars">★★★★★</div>
+        <div class="review-text">Fast shipping and excellent.</div>
+      </div>
+    </div>
+  </div>
+ <div class="subscribe-section">
+    <h2>Subscribe</h2>
+    <p>Get the latest deals & update straight to your inbox.</p>
+    <form class="subscribe-form">
+      <input type="email" placeholder="Enter your email" required />
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+  <footer>
+    <div class="footer-container">
+      <!-- Branding -->
+      <div class="footer-brand">
+        <img src="images/electromart.png">
+        <p>Powering Your Life<br> One Gadget at a Time.</p>
+      </div>
+
+      <!-- About Links -->
+      <div class="footer-links">
+        <h3>ABOUT</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Services</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Terms & Condition</a></li>
+        </ul>
+      </div>
+
+      <!-- Category Links -->
+      <div class="footer-links">
+        <h3>CATEGORY</h3>
+        <ul>
+          <li><a href="#">Smartphone</a></li>
+          <li><a href="#">Televisions</a></li>
+          <li><a href="#">Laptops</a></li>
+          <li><a href="#">Mobiles</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-contact">
+        <h3>CONTACT</h3>
+        <p><i class="bi bi-geo-alt-fill"></i> Any town, USA 12345</p>
+        <p><i class="bi bi-envelope"></i> info@example.com</p>
+        <p><i class="bi bi-telephone-fill"></i> (123) 456-7890</p>
+      </div>
+    </div>
+
+    <!-- Social Icons -->
+    <div class="footer-social">
+      <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+      <a href="#" title="Twitter"><i class="bi bi-twitter"></i></a>
+      <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-bottom">
+      © 2025 ElectroMart. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

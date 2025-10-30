@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">  
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text&display=swap" rel="stylesheet">
+   <title>ElectroMart</title>
+  <style>
+    /* Base styles */
+body {
+  margin: 0;
+  font-family: 'Crimson Text', sans-serif;
+  background: #f5f5f5;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px;
+  background: #40d4e8;
+  height: 90px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #0078d7;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 20px;
+  padding: 5px 10px;
+  width: 300px;
+  border: 2px solid black;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 5px;
+  width: 100%;
+  font-size: 0.9em;
+}
+
+.search-icon {
+  margin-left: 5px;
+  color: #e1dae6;
+}
+
+.nav-links{
+   position: absolute;
+      top: 110px;
+      left: 500px;
+      width: 400px;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(247, 244, 244); /* semi-transparent over hero */
+      color: rgb(19, 18, 18);
+      z-index: 10;
+
+}
+.nav-links a {
+  margin: 0 0.5rem;
+  text-decoration: none;
+  color: #080808;
+}
+.nav-links a:hover{
+    color: #0078d7;
+}
+.profile {
+  display: flex;
+  align-items: center;
+}
+.profile i{
+    font-size: 30px;
+}
+.profile img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+
+.support-label {
+  color: black;
+    font-weight: bold;
+
+}
+.support-label img{
+  width: 80px;
+  height:80px ;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 5rem;
+
+  background: #4b596c;
+  color: white;
+}
+
+.hero-text {
+  max-width: 50%;
+}
+
+.hero-text h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtext {
+  margin: 1rem 0;
+  color:white;
+}
+
+.cta-buttons .btn {
+  padding: 0.7rem 1.2rem;
+  margin-right: 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn.blue {
+  background: #1ae4d3;
+  color: #fff;
+  border-radius: 15px;
+  border: 1px solid white;
+  margin-bottom: 20px;
+}
+
+.btn.black {
+  background: #333;
+  color: #fff;
+  border-radius: 15px;
+  border: 1px solid white;
+}
+
+.hero-images img {
+  width: 500px;
+  margin-left: 1rem;
+}
+
+/* 📱 Responsive tweaks */
+@media (max-width: 768px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .search-bar {
+    width: 100%;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+  .hero-images {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .hero-images img {
+    width: 200px;
+  }
+  .nav-links{
+    width: 300px;
+    text-align: center;
+    position: absolute;
+    left: 150px;
+  }
+}
+@media (min-width: 768px)and (max-width:1280px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .search-bar {
+    width: 100%;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+  .hero-images {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .hero-images img {
+    width: 200px;
+  }
+  .nav-links{
+    width: 300px;
+    text-align: center;
+    position: absolute;
+    left: 250px;
+  }
+}
+    .blog-container {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 30px;
+      width: 80%;
+      margin: 0 auto;
+    }
+
+    .sidebar {
+      width: 300px;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .side1{
+        padding-left: 10px;
+    }
+    .side2{
+        padding-left: 20px;
+    }
+    .sidebar h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    .sidebar li {
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .blog-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      width:400px;
+    }
+
+
+    .blog-category {
+      font-size: 1.2rem;
+      color: black;
+      font-weight: bold;
+      margin-bottom: 8px;
+      width: 500px;
+    }
+
+    .blog-title {
+      font-size: 1rem;
+     
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .blog-snippet {
+      font-size: 1rem;
+      color:black;
+    }
+
+    @media (max-width: 768px) {
+      .blog-container {
+        grid-template-columns: 1fr;
+      }
+
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+@media (min-width: 768px)and (max-width:1280px){
+  .blog-container {
+        grid-template-columns: 1fr;
+      }
+
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+}
+ .subscribe-section {
+      width: 80%;
+      margin: 0 auto;
+      background-color: #CAF5FD;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .subscribe-section h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .subscribe-section p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .subscribe-form {     
+      gap: 12px;
+      align-items: center;
+    }
+
+    .subscribe-form input[type="email"] {
+    
+      width: 200px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 16px;
+      font-size: 1rem;
+    }
+
+    .subscribe-form button {
+      background: #8eb9e7;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .subscribe-form button:hover {
+      background: #0056b3;
+    }
+  .confirmation{
+     display: flex;
+      justify-content: center;
+      align-items: center;
+    
+    
+      margin: 0;
+  }
+    .confirmation-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+   
+      width: 100%;
+      text-align: center;
+      max-width: 500px;
+    }
+
+    .checkmark {
+      font-size: 3rem;
+      color: #2196f3;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    .order-id {
+      font-weight: bold;
+      color: #222;
+      margin-bottom: 15px;
+    }
+
+    .continue-btn {
+      background: #2196f3;
+      color: #fff;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .continue-btn:hover {
+      background: #1976d2;
+    }
+ 
+        footer {
+            margin-top: 20px;
+    background-color: #CAF5FD;
+      color:black;
+      padding: 40px 20px;
+    }
+
+    .footer-container {
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .footer-brand h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand p {
+      font-size: 1.2rem;
+      color:black;
+    }
+    .footer-brand img{
+      width: 250px;
+      height: 50px;
+    }
+    .footer-links h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: black;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-contact p {
+      margin: 8px 0;
+      font-size: 1.2rem;
+      color:black;
+    }
+
+    .footer-social {
+      text-align: center;
+      margin-top: 30px;
+      width: 200px;
+     margin-left:700px ;
+      background:linear-gradient(rgb(107, 225, 245),white);
+    }
+
+    .footer-social a {
+      margin: 0 10px;
+      color: black;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+  
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color:black;
+    }
+    @media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-links h3,
+  .footer-contact h3 {
+    margin-top: 20px;
+  }
+
+  .footer-social {
+    margin-top: 20px;
+    margin-left:220px
+  }
+
+  .footer-social a {
+    font-size: 1.8rem;
+    margin: 0 8px;
+  }
+
+  .footer-bottom {
+    margin-top: 20px;
+    font-size: 0.9rem;
+  }
+}
+@media (min-width: 768px)and (max-width:1280px){
+      .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-links h3,
+  .footer-contact h3 {
+    margin-top: 20px;
+  }
+
+  .footer-social {
+    margin-top: 20px;
+    margin-left:220px
+  }
+
+  .footer-social a {
+    font-size: 1.8rem;
+    margin: 0 8px;
+  }
+
+  .footer-bottom {
+    margin-top: 20px;
+    font-size: 0.9rem;
+  }
+}
+  </style>
+  
+</head>
+<body>
+  <header class="header"> 
+    <div class="logo"><span style="color: white;">Electro</span><span style="color: black;">Mart</span><i class="bi bi-plug-fill"></i></div>
+    <div class="search-box">
+        <input type="text" placeholder="Search" />
+        <span class="search-icon">🔍</span>
+      </div>
+    <div class="profile">
+        <a href="cart.html"><i class="bi bi-cart3"></i></a>
+        <i class="bi bi-bell-fill"></i>
+      <img src="images/image user profile 1.png" alt="Profile" />
+    </div>
+    <div class="support-label">
+        <a href="customersupport.html"><img src="images/Screenshot 2025-10-27 154142.png"></a>
+    </div>
+  </header>
+   <nav class="nav-links">
+      <a href="Home.html">Home</a>
+      <a href="Blogs.html">Blogs</a>
+      <a href="categories.html">Categories</a>
+      <a href="customersupport.html">Support</a>
+    </nav>
+<div class="confirmation">
+ <div class="confirmation-box">
+    <div class="checkmark">✔️</div>
+    <h2>Order Placed</h2>
+    <p>Your order has been placed successfully</p>
+    <p class="order-id">Order #12345 has been confirmed</p>
+    <p>You will receive a confirmation email shortly</p>
+    <a href="Home.html"><button class="continue-btn">Continue Shopping</button></a>
+  </div>
+  </div>
+   <div class="subscribe-section">
+    <h2>Subscribe</h2>
+    <p>Get the latest deals & update straight to your inbox.</p>
+    <form class="subscribe-form">
+      <input type="email" placeholder="Enter your email" required />
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+  <footer>
+    <div class="footer-container">
+      <!-- Branding -->
+      <div class="footer-brand">
+        <img src="images/electromart.png">
+        <p>Powering Your Life<br> One Gadget at a Time.</p>
+      </div>
+
+      <!-- About Links -->
+      <div class="footer-links">
+        <h3>ABOUT</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Services</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Terms & Condition</a></li>
+        </ul>
+      </div>
+
+      <!-- Category Links -->
+      <div class="footer-links">
+        <h3>CATEGORY</h3>
+        <ul>
+          <li><a href="#">Smartphone</a></li>
+          <li><a href="#">Televisions</a></li>
+          <li><a href="#">Laptops</a></li>
+          <li><a href="#">Mobiles</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-contact">
+        <h3>CONTACT</h3>
+        <p><i class="bi bi-geo-alt-fill"></i> Any town, USA 12345</p>
+        <p><i class="bi bi-envelope"></i> info@example.com</p>
+        <p><i class="bi bi-telephone-fill"></i> (123) 456-7890</p>
+      </div>
+    </div>
+
+    <!-- Social Icons -->
+    <div class="footer-social">
+      <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+      <a href="#" title="Twitter"><i class="bi bi-twitter"></i></a>
+      <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-bottom">
+      © 2025 ElectroMart. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>
